@@ -1,0 +1,1017 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>China Travel Butler - Your Personal Travel Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#f97316',
+                        dark: '#1e293b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <i class="fa fa-map-marker text-primary text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-dark" data-lang="logo">China Travel Butler</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition-colors" data-lang="nav_home">Home</a>
+                    <a href="#services" class="text-gray-700 hover:text-primary transition-colors" data-lang="nav_services">Services</a>
+                    <a href="#match" class="text-gray-700 hover:text-primary transition-colors" data-lang="nav_match">Match Butler</a>
+                    <a href="#become" class="text-gray-700 hover:text-primary transition-colors" data-lang="nav_become">Become a Butler</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors" data-lang="nav_contact">Contact</a>
+                    
+                    <!-- Language Switcher -->
+                    <button id="langSwitch" class="flex items-center px-3 py-1 rounded-full border border-gray-300 hover:border-primary transition-colors">
+                        <i class="fa fa-globe mr-1"></i>
+                        <span id="currentLang">EN</span>
+                    </button>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="langSwitchMobile" class="mr-2 flex items-center px-2 py-1 rounded-full border border-gray-300 text-sm">
+                        <i class="fa fa-globe mr-1"></i>
+                        <span id="currentLangMobile">EN</span>
+                    </button>
+                    <button id="mobileMenuBtn" class="text-gray-700 hover:text-primary">
+                        <i class="fa fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50" data-lang="nav_home">Home</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50" data-lang="nav_services">Services</a>
+                <a href="#match" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50" data-lang="nav_match">Match Butler</a>
+                <a href="#become" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50" data-lang="nav_become">Become a Butler</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50" data-lang="nav_contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-16">
+        <div class="relative h-[90vh] min-h-[600px] bg-cover bg-center" style="background-image: url('https://aka.doubaocdn.com/s/VpUS1w8zFN');">
+            <div class="absolute inset-0 bg-black/50"></div>
+            <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+                <div class="max-w-2xl">
+                    <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 text-shadow" data-lang="hero_title">Your Personal Travel Butler in China</h1>
+                    <p class="text-xl text-white/90 mb-8 text-shadow" data-lang="hero_subtitle">Explore China like a local. We match you with trusted local part-time experts to make your trip unforgettable.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#match" class="px-8 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors shadow-lg" data-lang="hero_cta">Find Your Butler Now</a>
+                        <a href="#services" class="px-8 py-3 bg-white/20 backdrop-blur-sm text-white font-medium rounded-lg hover:bg-white/30 transition-colors border border-white/30" data-lang="hero_learn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4" data-lang="services_title">Our Services</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-lang="services_subtitle">Everything you need for a perfect trip in China, all in one place.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1: Travel Planning -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa fa-map text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2" data-lang="service_plan_title">Custom Travel Planning</h3>
+                        <p class="text-gray-600" data-lang="service_plan_desc">Personalized itinerary tailored to your interests, pace, and budget. No more one-size-fits-all tours.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 2: Attraction Recommendations -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa fa-camera text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2" data-lang="service_attraction_title">Attraction Recommendations</h3>
+                        <p class="text-gray-600" data-lang="service_attraction_desc">From famous landmarks to hidden local gems, we know the best spots to visit.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 3: Transportation Guide -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa fa-train text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2" data-lang="service_transport_title">Transportation Guide</h3>
+                        <p class="text-gray-600" data-lang="service_transport_desc">Help with trains, flights, ride-hailing, and navigating public transport in China.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 4: Cultural Experience -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <img src="https://aka.doubaocdn.com/s/LUVF1w8zFZ" alt="Cultural Experience" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa fa-pagelines text-secondary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2" data-lang="service_culture_title">Authentic Cultural Experience</h3>
+                        <p class="text-gray-600" data-lang="service_culture_desc">Immerse yourself in local culture with cooking classes, Hanfu体验, tea ceremonies, and more.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 5: Translation -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa fa-language text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2" data-lang="service_translate_title">Language Translation</h3>
+                        <p class="text-gray-600" data-lang="service_translate_desc">Real-time translation support to break the language barrier, whether shopping, dining, or exploring.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 6: Emergency Support -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa fa-ambulance text-red-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2" data-lang="service_emergency_title">Emergency Support</h3>
+                        <p class="text-gray-600" data-lang="service_emergency_desc">24/7 emergency assistance, including hospital visits, translation, and problem solving.</p>
+                    </div>
+                </div>
+                
+                <!-- Service 7: Companion Play -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <img src="https://aka.doubaocdn.com/s/pQgL1w8zFG" alt="Local Companion" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa fa-users text-secondary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2" data-lang="service_companion_title">Local Companion</h3>
+                        <p class="text-gray-600" data-lang="service_companion_desc">Explore the city with a friendly local who can show you around, hang out, and be your travel buddy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Match System Section -->
+    <section id="match" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4" data-lang="match_title">Smart Match System</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-lang="match_subtitle">Tell us what you need, and we'll automatically match you with the perfect local butler.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-gray-50 rounded-2xl p-8 shadow-lg">
+                <form id="matchForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Language -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2" data-lang="match_language">Language Preference</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                                <option value="" data-lang="match_select">Select language</option>
+                                <option value="english">English</option>
+                                <option value="japanese">Japanese</option>
+                                <option value="korean">Korean</option>
+                                <option value="french">French</option>
+                                <option value="german">German</option>
+                                <option value="spanish">Spanish</option>
+                                <option value="russian">Russian</option>
+                            </select>
+                        </div>
+                        
+                        <!-- City -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2" data-lang="match_city">City You're Visiting</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                                <option value="" data-lang="match_select">Select city</option>
+                                <option value="beijing">Beijing</option>
+                                <option value="shanghai">Shanghai</option>
+                                <option value="chengdu">Chengdu</option>
+                                <option value="xian">Xi'an</option>
+                                <option value="guangzhou">Guangzhou</option>
+                                <option value="shenzhen">Shenzhen</option>
+                                <option value="hangzhou">Hangzhou</option>
+                                <option value="guilin">Guilin</option>
+                                <option value="zhangjiajie">Zhangjiajie</option>
+                                <option value="other">Other city</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Skills -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2" data-lang="match_skills">Special Skills You Need</label>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="inline-flex items-center px-3 py-1 rounded-full bg-gray-200 cursor-pointer hover:bg-primary/10 transition-colors">
+                                    <input type="checkbox" class="sr-only" name="skills" value="translation">
+                                    <span data-lang="skill_translate">Translation</span>
+                                </label>
+                                <label class="inline-flex items-center px-3 py-1 rounded-full bg-gray-200 cursor-pointer hover:bg-primary/10 transition-colors">
+                                    <input type="checkbox" class="sr-only" name="skills" value="photography">
+                                    <span data-lang="skill_photo">Photography</span>
+                                </label>
+                                <label class="inline-flex items-center px-3 py-1 rounded-full bg-gray-200 cursor-pointer hover:bg-primary/10 transition-colors">
+                                    <input type="checkbox" class="sr-only" name="skills" value="driving">
+                                    <span data-lang="skill_drive">Driving</span>
+                                </label>
+                                <label class="inline-flex items-center px-3 py-1 rounded-full bg-gray-200 cursor-pointer hover:bg-primary/10 transition-colors">
+                                    <input type="checkbox" class="sr-only" name="skills" value="firstaid">
+                                    <span data-lang="skill_firstaid">First Aid</span>
+                                </label>
+                                <label class="inline-flex items-center px-3 py-1 rounded-full bg-gray-200 cursor-pointer hover:bg-primary/10 transition-colors">
+                                    <input type="checkbox" class="sr-only" name="skills" value="foodie">
+                                    <span data-lang="skill_foodie">Food Guide</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Days -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2" data-lang="match_days">Service Days Needed</label>
+                            <input type="number" min="1" max="30" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="How many days?" data-placeholder-en="How many days?" data-placeholder-zh="需要服务几天？">
+                        </div>
+                        
+                        <!-- Budget -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2" data-lang="match_budget">Your Budget (per day, RMB)</label>
+                            <input type="range" min="200" max="2000" step="100" value="500" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary" id="budgetSlider">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>¥200</span>
+                                <span id="budgetValue">¥500 / day</span>
+                                <span>¥2000</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2" data-lang="match_contact">Your Contact Info</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="Email or WhatsApp" data-placeholder-en="Email or WhatsApp" data-placeholder-zh="邮箱或WhatsApp">
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="px-10 py-4 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors shadow-lg text-lg" data-lang="match_submit">Match My Perfect Butler</button>
+                    </div>
+                </form>
+                
+                <!-- Match Result (Hidden by default) -->
+                <div id="matchResult" class="hidden mt-8 pt-8 border-t border-gray-200">
+                    <h3 class="text-xl font-semibold mb-4 text-center" data-lang="match_result_title">We found your best matches!</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Butler 1 -->
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <div class="flex items-center">
+                                <div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center text-primary text-xl">
+                                    <i class="fa fa-user"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="font-semibold">Mike L.</h4>
+                                    <div class="flex items-center text-sm text-gray-600">
+                                        <span class="flex items-center">
+                                            <i class="fa fa-star text-yellow-500 mr-1"></i>
+                                            NPS 89
+                                        </span>
+                                        <span class="mx-2">•</span>
+                                        <span>Beijing</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex flex-wrap gap-1">
+                                <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">English</span>
+                                <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">Photography</span>
+                                <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">Food Guide</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Butler 2 -->
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <div class="flex items-center">
+                                <div class="w-14 h-14 rounded-full bg-secondary/20 flex items-center justify-center text-secondary text-xl">
+                                    <i class="fa fa-user"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="font-semibold">Sarah W.</h4>
+                                    <div class="flex items-center text-sm text-gray-600">
+                                        <span class="flex items-center">
+                                            <i class="fa fa-star text-yellow-500 mr-1"></i>
+                                            NPS 92
+                                        </span>
+                                        <span class="mx-2">•</span>
+                                        <span>Beijing</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex flex-wrap gap-1">
+                                <span class="px-2 py-1 bg-secondary/10 text-secondary text-xs rounded-full">English</span>
+                                <span class="px-2 py-1 bg-secondary/10 text-secondary text-xs rounded-full">Translation</span>
+                                <span class="px-2 py-1 bg-secondary/10 text-secondary text-xs rounded-full">First Aid</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-6">
+                        <button id="contactBtn" class="px-6 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors" data-lang="match_contact_btn">Contact Them Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Butlers Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4" data-lang="butlers_title">Our Top Rated Butlers</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-lang="butlers_subtitle">All our butlers are verified locals with great reviews from travelers.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Butler 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="p-6 text-center">
+                        <div class="w-24 h-24 rounded-full bg-primary/10 mx-auto flex items-center justify-center text-primary text-3xl mb-4">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">David Chen</h3>
+                        <p class="text-gray-500 mb-2">Shanghai, 3 years experience</p>
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="flex items-center">
+                                <i class="fa fa-star text-yellow-500 mr-1"></i>
+                                <span class="font-semibold">NPS 94</span>
+                            </div>
+                            <span class="mx-2 text-gray-300">|</span>
+                            <span class="text-gray-600">127 trips</span>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-1">
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">English</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">Food Guide</span>
+                            <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">Photography</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Butler 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="p-6 text-center">
+                        <div class="w-24 h-24 rounded-full bg-secondary/10 mx-auto flex items-center justify-center text-secondary text-3xl mb-4">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Lisa Wang</h3>
+                        <p class="text-gray-500 mb-2">Chengdu, 2 years experience</p>
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="flex items-center">
+                                <i class="fa fa-star text-yellow-500 mr-1"></i>
+                                <span class="font-semibold">NPS 91</span>
+                            </div>
+                            <span class="mx-2 text-gray-300">|</span>
+                            <span class="text-gray-600">89 trips</span>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-1">
+                            <span class="px-2 py-1 bg-secondary/10 text-secondary text-xs rounded-full">English</span>
+                            <span class="px-2 py-1 bg-secondary/10 text-secondary text-xs rounded-full">Japanese</span>
+                            <span class="px-2 py-1 bg-secondary/10 text-secondary text-xs rounded-full">Panda Tour</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Butler 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="p-6 text-center">
+                        <div class="w-24 h-24 rounded-full bg-green-100 mx-auto flex items-center justify-center text-green-600 text-3xl mb-4">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Tom Zhang</h3>
+                        <p class="text-gray-500 mb-2">Xi'an, 4 years experience</p>
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="flex items-center">
+                                <i class="fa fa-star text-yellow-500 mr-1"></i>
+                                <span class="font-semibold">NPS 96</span>
+                            </div>
+                            <span class="mx-2 text-gray-300">|</span>
+                            <span class="text-gray-600">156 trips</span>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-1">
+                            <span class="px-2 py-1 bg-green-100 text-green-600 text-xs rounded-full">English</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-600 text-xs rounded-full">History Expert</span>
+                            <span class="px-2 py-1 bg-green-100 text-green-600 text-xs rounded-full">First Aid</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become a Butler Section -->
+    <section id="become" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-bold text-dark mb-6" data-lang="become_title">Become a Part-Time Travel Butler</h2>
+                        <p class="text-lg text-gray-600 mb-6" data-lang="become_subtitle">Turn your local knowledge and language skills into extra income. Work on your own schedule, meet travelers from around the world.</p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mt-1 mr-4 flex-shrink-0">
+                                    <i class="fa fa-clock-o text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold" data-lang="benefit_flex_title">Flexible Schedule</h4>
+                                    <p class="text-gray-600" data-lang="benefit_flex_desc">Work when you want, no fixed hours. Take jobs that fit your schedule.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mt-1 mr-4 flex-shrink-0">
+                                    <i class="fa fa-money text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold" data-lang="benefit_income_title">Great Extra Income</h4>
+                                    <p class="text-gray-600" data-lang="benefit_income_desc">Set your own rates, earn up to 500 RMB per hour. Get paid securely.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mt-1 mr-4 flex-shrink-0">
+                                    <i class="fa fa-globe text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold" data-lang="benefit_friends_title">Meet People Worldwide</h4>
+                                    <p class="text-gray-600" data-lang="benefit_friends_desc">Make friends from all over the world, share your culture, and learn new things.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button id="openRegisterBtn" class="px-8 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors shadow-lg" data-lang="become_cta">Register as a Butler Now</button>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-2xl p-8 shadow-lg">
+                        <h3 class="text-xl font-semibold mb-6" data-lang="register_title">Butler Registration</h3>
+                        <form id="registerForm" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" data-lang="register_name">Full Name</label>
+                                <input type="text" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" data-lang="register_phone">Phone Number</label>
+                                <input type="tel" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" data-lang="register_city">City You Live In</label>
+                                <select class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                                    <option value="">Select city</option>
+                                    <option value="beijing">Beijing</option>
+                                    <option value="shanghai">Shanghai</option>
+                                    <option value="chengdu">Chengdu</option>
+                                    <option value="xian">Xi'an</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" data-lang="register_language">Languages You Speak</label>
+                                <input type="text" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="e.g. English, Chinese, Japanese">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" data-lang="register_skills">Your Skills</label>
+                                <input type="text" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary" placeholder="e.g. Translation, Photography, Food Guide">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" data-lang="register_rate">Your Expected Rate (per hour, RMB)</label>
+                                <input type="number" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1" data-lang="register_id">ID Verification (Upload)</label>
+                                <input type="file" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary">
+                            </div>
+                            
+                            <button type="submit" class="w-full py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors" data-lang="register_submit">Submit Application</button>
+                            <p class="text-xs text-gray-500 text-center mt-2" data-lang="register_note">We will review your application within 2 business days.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment & Review Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Payment -->
+                <div class="bg-white rounded-xl shadow-md p-8">
+                    <div class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-credit-card text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-lang="payment_title">Secure Payment Options</h3>
+                    <p class="text-gray-600 mb-6" data-lang="payment_desc">We support multiple payment methods to make it easy for you, no matter where you're from.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-blue-50 rounded-lg">
+                            <i class="fa fa-alipay text-blue-600 text-2xl mr-4"></i>
+                            <div>
+                                <h4 class="font-semibold">Alipay</h4>
+                                <p class="text-sm text-gray-600" data-lang="payment_alipay">Support foreign credit cards binding, use Alipay just like locals.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                            <i class="fa fa-globe text-gray-600 text-2xl mr-4"></i>
+                            <div>
+                                <h4 class="font-semibold">Global Cross-border Payment</h4>
+                                <p class="text-sm text-gray-600" data-lang="payment_global">Support Visa, Mastercard, PayPal and other international payment methods.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Review System -->
+                <div class="bg-white rounded-xl shadow-md p-8">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-comments text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" data-lang="review_title">NPS Review System</h3>
+                    <p class="text-gray-600 mb-6" data-lang="review_desc">We use the world's leading Net Promoter Score system to ensure the highest quality service.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                                <i class="fa fa-check text-green-600 text-sm"></i>
+                            </div>
+                            <p class="text-gray-600" data-lang="review_1">After service, you can rate your butler with 0-10 score</p>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                                <i class="fa fa-check text-green-600 text-sm"></i>
+                            </div>
+                            <p class="text-gray-600" data-lang="review_2">All butlers' scores are public, so you can choose the best one</p>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                                <i class="fa fa-check text-green-600 text-sm"></i>
+                            </div>
+                            <p class="text-gray-600" data-lang="review_3">Low score butlers will be removed to keep our service quality</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-dark mb-4" data-lang="contact_title">Get In Touch</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8" data-lang="contact_subtitle">Have questions? Reach out to us via your favorite social platform.</p>
+            
+            <div class="flex justify-center space-x-6 mb-12">
+                <a href="#" class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white text-2xl hover:bg-blue-600 transition-colors">
+                    <i class="fa fa-twitter"></i>
+                </a>
+                <a href="#" class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white text-2xl hover:bg-red-600 transition-colors">
+                    <i class="fa fa-book"></i>
+                </a>
+                <a href="#" class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl hover:bg-green-600 transition-colors">
+                    <i class="fa fa-whatsapp"></i>
+                </a>
+            </div>
+            
+            <div class="max-w-xs mx-auto">
+                <p class="text-gray-600 mb-4" data-lang="contact_qr">Scan QR code to visit our site</p>
+                <div class="w-48 h-48 bg-white rounded-lg mx-auto shadow-md p-2 flex items-center justify-center">
+                    <!-- Generated QR Code -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://chinatravelbutler.com" alt="Website QR Code" class="w-full h-full object-contain">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-map-marker text-primary text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">China Travel Butler</span>
+                    </div>
+                    <p class="text-gray-400" data-lang="footer_desc">Your trusted personal travel companion in China. Making travel easy and fun.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4" data-lang="footer_services">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors" data-lang="nav_services">Travel Planning</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors" data-lang="footer_guide">Local Guide</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors" data-lang="footer_translate">Translation</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors" data-lang="footer_emergency">Emergency Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4" data-lang="footer_company">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors" data-lang="footer_about">About Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors" data-lang="nav_become">Become a Butler</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors" data-lang="footer_faq">FAQ</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors" data-lang="nav_contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4" data-lang="footer_contact">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fa fa-envelope mr-2"></i> support@chinatravelbutler.com</li>
+                        <li class="flex items-center"><i class="fa fa-phone mr-2"></i> +86 10 1234 5678</li>
+                        <li class="flex items-center"><i class="fa fa-map-marker mr-2"></i> Beijing, China</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2026 China Travel Butler. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold" data-lang="modal_title">Contact Your Butler</h3>
+                <button id="closeModal" class="text-gray-400 hover:text-gray-600">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <p class="text-gray-600 mb-6" data-lang="modal_desc">Please add us on your favorite social app to start chatting with your matched butler.</p>
+            
+            <div class="space-y-4">
+                <a href="#" class="flex items-center p-4 border rounded-lg hover:border-primary transition-colors">
+                    <i class="fa fa-twitter text-blue-500 text-2xl mr-4"></i>
+                    <div>
+                        <h4 class="font-semibold">Twitter</h4>
+                        <p class="text-sm text-gray-500">@ChinaTravelButler</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="flex items-center p-4 border rounded-lg hover:border-primary transition-colors">
+                    <i class="fa fa-book text-red-500 text-2xl mr-4"></i>
+                    <div>
+                        <h4 class="font-semibold">Xiaohongshu</h4>
+                        <p class="text-sm text-gray-500">China Travel Butler</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="flex items-center p-4 border rounded-lg hover:border-primary transition-colors">
+                    <i class="fa fa-whatsapp text-green-500 text-2xl mr-4"></i>
+                    <div>
+                        <h4 class="font-semibold">WhatsApp</h4>
+                        <p class="text-sm text-gray-500">+86 138 0000 0000</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language data
+        const translations = {
+            en: {
+                logo: "China Travel Butler",
+                nav_home: "Home",
+                nav_services: "Services",
+                nav_match: "Match Butler",
+                nav_become: "Become a Butler",
+                nav_contact: "Contact",
+                hero_title: "Your Personal Travel Butler in China",
+                hero_subtitle: "Explore China like a local. We match you with trusted local part-time experts to make your trip unforgettable.",
+                hero_cta: "Find Your Butler Now",
+                hero_learn: "Learn More",
+                services_title: "Our Services",
+                services_subtitle: "Everything you need for a perfect trip in China, all in one place.",
+                service_plan_title: "Custom Travel Planning",
+                service_plan_desc: "Personalized itinerary tailored to your interests, pace, and budget. No more one-size-fits-all tours.",
+                service_attraction_title: "Attraction Recommendations",
+                service_attraction_desc: "From famous landmarks to hidden local gems, we know the best spots to visit.",
+                service_transport_title: "Transportation Guide",
+                service_transport_desc: "Help with trains, flights, ride-hailing, and navigating public transport in China.",
+                service_culture_title: "Authentic Cultural Experience",
+                service_culture_desc: "Immerse yourself in local culture with cooking classes, Hanfu体验, tea ceremonies, and more.",
+                service_translate_title: "Language Translation",
+                service_translate_desc: "Real-time translation support to break the language barrier, whether shopping, dining, or exploring.",
+                service_emergency_title: "Emergency Support",
+                service_emergency_desc: "24/7 emergency assistance, including hospital visits, translation, and problem solving.",
+                service_companion_title: "Local Companion",
+                service_companion_desc: "Explore the city with a friendly local who can show you around, hang out, and be your travel buddy.",
+                match_title: "Smart Match System",
+                match_subtitle: "Tell us what you need, and we'll automatically match you with the perfect local butler.",
+                match_language: "Language Preference",
+                match_city: "City You're Visiting",
+                match_skills: "Special Skills You Need",
+                match_days: "Service Days Needed",
+                match_budget: "Your Budget (per day, RMB)",
+                match_contact: "Your Contact Info",
+                match_select: "Select...",
+                match_submit: "Match My Perfect Butler",
+                skill_translate: "Translation",
+                skill_photo: "Photography",
+                skill_drive: "Driving",
+                skill_firstaid: "First Aid",
+                skill_foodie: "Food Guide",
+                match_result_title: "We found your best matches!",
+                match_contact_btn: "Contact Them Now",
+                butlers_title: "Our Top Rated Butlers",
+                butlers_subtitle: "All our butlers are verified locals with great reviews from travelers.",
+                become_title: "Become a Part-Time Travel Butler",
+                become_subtitle: "Turn your local knowledge and language skills into extra income. Work on your own schedule, meet travelers from around the world.",
+                benefit_flex_title: "Flexible Schedule",
+                benefit_flex_desc: "Work when you want, no fixed hours. Take jobs that fit your schedule.",
+                benefit_income_title: "Great Extra Income",
+                benefit_income_desc: "Set your own rates, earn up to 500 RMB per hour. Get paid securely.",
+                benefit_friends_title: "Meet People Worldwide",
+                benefit_friends_desc: "Make friends from all over the world, share your culture, and learn new things.",
+                become_cta: "Register as a Butler Now",
+                register_title: "Butler Registration",
+                register_name: "Full Name",
+                register_phone: "Phone Number",
+                register_city: "City You Live In",
+                register_language: "Languages You Speak",
+                register_skills: "Your Skills",
+                register_rate: "Your Expected Rate (per hour, RMB)",
+                register_id: "ID Verification (Upload)",
+                register_submit: "Submit Application",
+                register_note: "We will review your application within 2 business days.",
+                payment_title: "Secure Payment Options",
+                payment_desc: "We support multiple payment methods to make it easy for you, no matter where you're from.",
+                payment_alipay: "Support foreign credit cards binding, use Alipay just like locals.",
+                payment_global: "Support Visa, Mastercard, PayPal and other international payment methods.",
+                review_title: "NPS Review System",
+                review_desc: "We use the world's leading Net Promoter Score system to ensure the highest quality service.",
+                review_1: "After service, you can rate your butler with 0-10 score",
+                review_2: "All butlers' scores are public, so you can choose the best one",
+                review_3: "Low score butlers will be removed to keep our service quality",
+                contact_title: "Get In Touch",
+                contact_subtitle: "Have questions? Reach out to us via your favorite social platform.",
+                contact_qr: "Scan QR code to visit our site",
+                footer_desc: "Your trusted personal travel companion in China. Making travel easy and fun.",
+                footer_services: "Services",
+                footer_guide: "Local Guide",
+                footer_translate: "Translation",
+                footer_emergency: "Emergency Support",
+                footer_company: "Company",
+                footer_about: "About Us",
+                footer_faq: "FAQ",
+                footer_contact: "Contact",
+                modal_title: "Contact Your Butler",
+                modal_desc: "Please add us on your favorite social app to start chatting with your matched butler."
+            },
+            zh: {
+                logo: "中国旅行管家",
+                nav_home: "首页",
+                nav_services: "服务项目",
+                nav_match: "匹配管家",
+                nav_become: "成为管家",
+                nav_contact: "联系我们",
+                hero_title: "您的专属中国旅行管家",
+                hero_subtitle: "像本地人一样探索中国。我们为您匹配值得信赖的本地兼职专家，让您的旅程难忘。",
+                hero_cta: "立即匹配您的管家",
+                hero_learn: "了解更多",
+                services_title: "我们的服务",
+                services_subtitle: "您在中国完美旅行所需的一切，尽在一处。",
+                service_plan_title: "定制旅行规划",
+                service_plan_desc: "根据您的兴趣、节奏和预算量身定制的行程，不再是千篇一律的旅行团。",
+                service_attraction_title: "景点推荐",
+                service_attraction_desc: "从著名地标到隐藏的本地宝藏，我们知道最值得去的地方。",
+                service_transport_title: "交通指南",
+                service_transport_desc: "帮助您处理火车、航班、打车，以及在中国的公共交通导航。",
+                service_culture_title: "地道文化体验",
+                service_culture_desc: "沉浸在本地文化中，体验烹饪课程、汉服体验、茶道等等。",
+                service_translate_title: "语言翻译",
+                service_translate_desc: "实时翻译支持，打破语言障碍，无论购物、用餐还是探索。",
+                service_emergency_title: "紧急支援",
+                service_emergency_desc: "24/7紧急援助，包括就医、翻译和问题解决。",
+                service_companion_title: "本地陪玩",
+                service_companion_desc: "和友好的本地人一起探索城市，他可以带您四处逛逛，一起玩，成为您的旅行伙伴。",
+                match_title: "智能匹配系统",
+                match_subtitle: "告诉我们您的需求，我们会自动为您匹配最完美的本地管家。",
+                match_language: "语言偏好",
+                match_city: "您要去的城市",
+                match_skills: "您需要的特殊技能",
+                match_days: "需要服务的天数",
+                match_budget: "您的预算（每天，人民币）",
+                match_contact: "您的联系方式",
+                match_select: "请选择...",
+                match_submit: "匹配我的完美管家",
+                skill_translate: "翻译",
+                skill_photo: "摄影",
+                skill_drive: "驾驶",
+                skill_firstaid: "急救",
+                skill_foodie: "美食向导",
+                match_result_title: "我们为您找到了最佳匹配！",
+                match_contact_btn: "立即联系他们",
+                butlers_title: "我们的高分管家",
+                butlers_subtitle: "我们所有的管家都是经过验证的本地人，拥有旅行者的好评。",
+                become_title: "成为兼职旅行管家",
+                become_subtitle: "将您的本地知识和语言技能转化为额外收入。按自己的时间工作，认识来自世界各地的旅行者。",
+                benefit_flex_title: "灵活的时间",
+                benefit_flex_desc: "想什么时候工作就什么时候工作，没有固定时间。接适合您日程的工作。",
+                benefit_income_title: "丰厚的额外收入",
+                benefit_income_desc: "自己定价，每小时最高可赚500元。安全收款。",
+                benefit_friends_title: "认识世界各地的朋友",
+                benefit_friends_desc: "结交来自世界各地的朋友，分享您的文化，学习新事物。",
+                become_cta: "立即注册成为管家",
+                register_title: "管家注册",
+                register_name: "姓名",
+                register_phone: "手机号",
+                register_city: "您所在的城市",
+                register_language: "您会的语言",
+                register_skills: "您的技能",
+                register_rate: "您期望的时薪（人民币）",
+                register_id: "身份验证（上传）",
+                register_submit: "提交申请",
+                register_note: "我们会在2个工作日内审核您的申请。",
+                payment_title: "安全支付方式",
+                payment_desc: "我们支持多种支付方式，无论您来自哪里，都能轻松付款。",
+                payment_alipay: "支持境外银行卡绑定，像本地人一样使用支付宝。",
+                payment_global: "支持Visa、Mastercard、PayPal等国际支付方式。",
+                review_title: "NPS评价系统",
+                review_desc: "我们使用全球领先的净推荐值系统，确保最高的服务质量。",
+                review_1: "服务结束后，您可以给管家打0-10分",
+                review_2: "所有管家的分数都是公开的，您可以选择最好的",
+                review_3: "低分管家会被淘汰，以保证我们的服务质量",
+                contact_title: "联系我们",
+                contact_subtitle: "有问题？通过您喜欢的社交平台联系我们。",
+                contact_qr: "扫描二维码访问我们的网站",
+                footer_desc: "您值得信赖的中国专属旅行伙伴，让旅行变得轻松有趣。",
+                footer_services: "服务",
+                footer_guide: "本地向导",
+                footer_translate: "翻译",
+                footer_emergency: "紧急支援",
+                footer_company: "公司",
+                footer_about: "关于我们",
+                footer_faq: "常见问题",
+                footer_contact: "联系我们",
+                modal_title: "联系您的管家",
+                modal_desc: "请在您喜欢的社交应用上加我们，开始和匹配的管家聊天。"
+            }
+        };
+
+        let currentLang = 'en';
+
+        // Language switcher
+        function switchLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+            document.getElementById('currentLang').textContent = lang.toUpperCase();
+            document.getElementById('currentLangMobile').textContent = lang.toUpperCase();
+            
+            // Update all elements with data-lang attribute
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update placeholders
+            document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+                el.placeholder = lang === 'en' ? el.getAttribute('data-placeholder-en') : el.getAttribute('data-placeholder-zh');
+            });
+            
+            // Save preference
+            localStorage.setItem('preferredLang', lang);
+        }
+
+        document.getElementById('langSwitch').addEventListener('click', () => {
+            switchLanguage(currentLang === 'en' ? 'zh' : 'en');
+        });
+
+        document.getElementById('langSwitchMobile').addEventListener('click', () => {
+            switchLanguage(currentLang === 'en' ? 'zh' : 'en');
+        });
+
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Budget slider
+        const budgetSlider = document.getElementById('budgetSlider');
+        const budgetValue = document.getElementById('budgetValue');
+        budgetSlider.addEventListener('input', (e) => {
+            budgetValue.textContent = `¥${e.target.value} / day`;
+        });
+
+        // Match form submit
+        document.getElementById('matchForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Show result
+            document.getElementById('matchResult').classList.remove('hidden');
+            // Scroll to result
+            document.getElementById('matchResult').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Contact button
+        document.getElementById('contactBtn').addEventListener('click', () => {
+            document.getElementById('contactModal').classList.remove('hidden');
+        });
+
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('contactModal').classList.add('hidden');
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('contactModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                document.getElementById('contactModal').classList.add('hidden');
+            }
+        });
+
+        // Register form submit
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert(currentLang === 'en' ? 'Application submitted successfully! We will contact you soon.' : '申请提交成功！我们会尽快联系您。');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('shadow-sm');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Load preferred language
+        window.addEventListener('load', () => {
+            const savedLang = localStorage.getItem('preferredLang');
+            if (savedLang) {
+                switchLanguage(savedLang);
+            }
+        });
+    </script>
+
+
+</body></html>
